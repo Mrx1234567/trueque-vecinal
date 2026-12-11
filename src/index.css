@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-paper: #f4ecdb;
+  --color-paper-light: #fbf6ea;
+  --color-kraft: #d9c3a0;
+  --color-ink: #3a2c24;
+  --color-ink-soft: #6b5a4e;
+  --color-tape: #f3e3a3;
+  --color-tomato: #c8553d;
+  --color-mustard: #d9a441;
+  --color-sky-faded: #6d8fa6;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    /* Textura de papel reciclado: fibras y motas sutiles */
+    background-image:
+      radial-gradient(rgb(58 44 36 / 0.05) 1px, transparent 1px),
+      radial-gradient(rgb(58 44 36 / 0.035) 1px, transparent 1px);
+    background-size: 23px 23px, 37px 37px;
+    background-position: 0 0, 11px 17px;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Toldo de puesto de mercado */
+  .awning {
+    height: 32px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-tomato) 0 40px,
+      var(--color-paper-light) 40px 80px
+    );
+    /* franja superior + festón de medias lunas */
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% 12px no-repeat,
+      radial-gradient(circle 20px at 50% 0, #000 98%, transparent 100%) 0 12px / 40px 20px repeat-x;
+    mask:
+      linear-gradient(#000 0 0) top / 100% 12px no-repeat,
+      radial-gradient(circle 20px at 50% 0, #000 98%, transparent 100%) 0 12px / 40px 20px repeat-x;
+    filter: drop-shadow(0 3px 0 rgb(58 44 36 / 0.12));
+  }
+
+  /* Nota de papel */
+  .paper-note {
+    @apply relative bg-paper-light;
+    border: 1px solid rgb(58 44 36 / 0.14);
+    box-shadow:
+      0 1px 0 rgb(58 44 36 / 0.06),
+      2px 3px 0 rgb(58 44 36 / 0.07);
+  }
+
+  /* Cinta adhesiva */
+  .tape {
+    @apply absolute left-1/2 z-10 h-7 w-24;
+    top: -12px;
+    background: rgb(243 227 163 / 0.78);
+    border-left: 2px dashed rgb(255 255 255 / 0.35);
+    border-right: 2px dashed rgb(255 255 255 / 0.35);
+    box-shadow: 0 1px 2px rgb(58 44 36 / 0.12);
+  }
+
+  /* Sello de goma */
+  .stamp {
+    @apply inline-block border-2 px-2 py-0.5 font-display text-xs font-bold uppercase tracking-widest;
+    border-radius: 4px;
+  }
+
+  .field {
+    @apply w-full border-0 border-b-2 border-dashed border-ink/25 bg-transparent px-1 py-2 text-ink outline-none placeholder:text-ink-soft/50 focus:border-emerald-700;
+  }
+
+  .label {
+    @apply mb-0.5 block font-display text-sm italic text-ink-soft;
+  }
+
+  .btn-primary {
+    @apply rounded-full border-2 border-ink bg-emerald-700 px-5 py-2 font-semibold text-paper-light transition hover:-translate-y-0.5 hover:bg-emerald-800 active:translate-y-0 disabled:cursor-not-allowed disabled:border-ink/30 disabled:bg-kraft disabled:text-ink-soft disabled:hover:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply rounded-full border-2 border-ink/30 px-5 py-2 font-semibold text-ink-soft transition hover:border-ink hover:text-ink;
+  }
+}
